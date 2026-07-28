@@ -44,7 +44,7 @@ if (form && status) {
       data.get("friction")
     ].join("\n");
 
-    const subject = `Discovery request — ${data.get("organization")}`;
+    const subject = `Discovery request: ${data.get("organization")}`;
     const mailto = `mailto:ejohnson@madbyeastman.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     status.hidden = false;
     status.innerHTML = 'Your email application should open with the request prepared. Review it, then send when ready. If it does not open, email <a href="mailto:ejohnson@madbyeastman.com">ejohnson@madbyeastman.com</a>.';

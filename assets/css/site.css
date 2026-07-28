@@ -108,7 +108,7 @@ main { overflow: hidden; }
 .section--white { background: var(--white); }
 .section--cream { background: var(--cream-100); }
 .section--navy { color: var(--white); background: var(--navy-950); }
-.section--navy h2, .section--navy h3, .section--navy a { color: var(--white); }
+.section--navy h1, .section--navy h2, .section--navy h3, .section--navy a { color: var(--white); }
 
 .eyebrow {
   margin: 0 0 1.15rem;

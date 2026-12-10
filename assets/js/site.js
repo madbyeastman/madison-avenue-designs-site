@@ -18,7 +18,7 @@ if (toggle && nav) {
   });
 }
 
-const form = document.querySelector("[data-discovery-form]");
+const form = document.querySelector("[data-intro-form]");
 const status = document.querySelector("[data-form-status]");
 
 if (form && status) {
@@ -29,7 +29,7 @@ if (form && status) {
     const data = new FormData(form);
     const interests = data.getAll("interest").join("; ") || "Not specified";
     const body = [
-      "Discovery request",
+      "Introductory conversation request",
       "",
       `Name: ${data.get("name")}`,
       `Title / Role: ${data.get("role")}`,
@@ -44,10 +44,13 @@ if (form && status) {
       data.get("friction")
     ].join("\n");
 
-    const subject = `Discovery request: ${data.get("organization")}`;
+    const topic = new URLSearchParams(window.location.search).get("topic");
+    const subjectPrefix = topic === "civiclink" ? "Introductory conversation about CivicLink" : "Introductory conversation";
+    const subject = `${subjectPrefix}: ${data.get("organization")}`;
     const mailto = `mailto:ejohnson@madbyeastman.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     status.hidden = false;
-    status.innerHTML = 'Your email application should open with the request prepared. Review it, then send when ready. If it does not open, email <a href="mailto:ejohnson@madbyeastman.com">ejohnson@madbyeastman.com</a>.';
+    status.innerHTML = 'Your email application should open with the introductory information prepared. Review it, then send when ready. If it does not open, email <a href="mailto:ejohnson@madbyeastman.com">ejohnson@madbyeastman.com</a>.';
     window.location.href = mailto;
   });
+  form.hidden = false;
 }

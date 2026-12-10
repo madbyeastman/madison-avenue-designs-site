@@ -44,10 +44,13 @@ if (form && status) {
       data.get("friction")
     ].join("\n");
 
-    const subject = `Introductory conversation: ${data.get("organization")}`;
+    const topic = new URLSearchParams(window.location.search).get("topic");
+    const subjectPrefix = topic === "civiclink" ? "Introductory conversation about CivicLink" : "Introductory conversation";
+    const subject = `${subjectPrefix}: ${data.get("organization")}`;
     const mailto = `mailto:ejohnson@madbyeastman.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     status.hidden = false;
     status.innerHTML = 'Your email application should open with the introductory information prepared. Review it, then send when ready. If it does not open, email <a href="mailto:ejohnson@madbyeastman.com">ejohnson@madbyeastman.com</a>.';
     window.location.href = mailto;
   });
+  form.hidden = false;
 }
